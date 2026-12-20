@@ -78,4 +78,23 @@
       }
     });
   });
+
+  // Meta Pixel standard events (safe guard if blocked by ad blockers)
+  if (typeof window.fbq === 'function') {
+    const productData = {
+      content_name: "How to Make Money from IPOs – Beginner's Guide",
+      content_ids: ['ipo-beginners-guide'],
+      content_type: 'product',
+      value: 99,
+      currency: 'INR'
+    };
+
+    window.fbq('track', 'ViewContent', productData);
+
+    document.querySelectorAll('a[href*="superprofile.bio/vp/how-to-make-money-from-ipo"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        window.fbq('track', 'InitiateCheckout', productData);
+      });
+    });
+  }
 })();
